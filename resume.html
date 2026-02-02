@@ -1,0 +1,1166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Irfan Pasha Syed - Executive Profile</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;700;800&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-body: #f8fafc;
+            --bg-card: #ffffff;
+            --primary: #0f172a;       
+            --secondary: #334155;     
+            --accent: #2563eb;        
+            --line-color: #cbd5e1;
+            
+            /* Card Settings */
+            --card-width: 320px;
+            --card-half: 160px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--bg-body);
+            color: var(--secondary);
+            line-height: 1.5;
+            overflow-x: hidden; 
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* --- HEADER (ZOOMED) --- */
+        header {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: white;
+            padding: 50px 5%; /* Increased Padding */
+            flex-shrink: 0;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+
+        .header-content {
+            width: 100%;
+            max-width: 1900px; 
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .header-left { display: flex; align-items: center; gap: 40px; } 
+
+        .avatar {
+            width: 250px; /* Zoomed ++ */
+            height: 250px; /* Zoomed ++ */
+            border-radius: 50%;
+            border: 5px solid var(--accent);
+            object-fit: cover;
+            object-position: 35% 15%;
+            box-shadow: 0 0 25px rgba(37,99,235,0.5);
+        }
+
+        .title-block h1 {
+            font-size: 3.5rem; /* Zoomed ++ */
+            font-weight: 800;
+            margin-bottom: 12px;
+            letter-spacing: -1.5px;
+            line-height: 1;
+        }
+
+        .role-pills { display: flex; gap: 14px; }
+        .role-pill {
+            background: rgba(255,255,255,0.1);
+            padding: 8px 18px; /* Larger pill */
+            border-radius: 8px;
+            font-size: 1.1rem; /* Zoomed ++ */
+            font-weight: 500;
+            border: 1px solid rgba(255,255,255,0.1);
+            backdrop-filter: blur(4px);
+        }
+
+        .header-contact {
+            text-align: right;
+            font-size: 1.25rem; /* Zoomed ++ */
+            color: #cbd5e1;
+            line-height: 1.6;
+            font-weight: 400;
+        }
+        
+        /* --- SKILLS SECTION --- */
+        .skills-section {
+            background: #fff;
+            padding: 30px 5%;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.02);
+            position: relative;
+            z-index: 50;
+        }
+        .skills-row {
+            width: 100%;
+            max-width: 1900px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: center;
+            flex-wrap: nowrap;
+            gap: 40px; /* Reduced gap slightly to fit 5 columns */
+        }
+        
+        .skill-col h4 {
+            color: var(--primary);
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+        .skill-col h4 i { color: var(--accent); }
+        
+        .skill-tags { display: flex; flex-wrap: wrap; gap: 10px; }
+        
+        .skill-tags span {
+            display: inline-block;
+            background: #f1f5f9;
+            padding: 6px 14px;
+            border-radius: 6px;
+            font-size: 0.95rem;
+            color: var(--secondary);
+            border: 1px solid #e2e8f0;
+            font-weight: 500;
+        }
+
+
+        /* --- TIMELINE AREA --- */
+        .main-container {
+            /* flex-grow removed to allow scrolling for content below */
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding-top: 20px; 
+            width: 100%;
+            position: relative;
+            background: var(--bg-body);
+        }
+
+        .section-title {
+            text-align: center;
+            color: var(--primary);
+            font-weight: 800;
+            font-size: 1.6rem;
+            opacity: 0.7;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-top: 40px;
+        }
+
+        .timeline-wrapper {
+            position: relative;
+            padding: 240px 0; 
+            width: 100%;
+            padding-left: calc(var(--card-half) + 40px);
+            padding-right: calc(var(--card-half) + 40px);
+            margin: 0 auto;
+            max-width: 1900px;
+        }
+
+        /* Axis Line */
+        .axis-line {
+            position: absolute;
+            top: 50%;
+            left: 40px; 
+            right: 40px;
+            height: 4px;
+            background: linear-gradient(90deg, transparent, #cbd5e1 5%, #cbd5e1 95%, transparent);
+            transform: translateY(-50%);
+            z-index: 0;
+        }
+
+        .timeline-flex {
+            display: flex;
+            justify-content: space-between; 
+            align-items: center;
+            position: relative;
+            z-index: 1;
+            width: 100%;
+        }
+
+        .timeline-node {
+            position: relative;
+            flex: 1 1 0px; 
+            display: flex;
+            justify-content: center;
+        }
+
+        .connector {
+            position: absolute;
+            width: 2px;
+            background: #cbd5e1;
+            left: 50%;
+            transform: translateX(-50%);
+            height: 40px; 
+        }
+
+        .node-dot {
+            width: 20px;
+            height: 20px;
+            background: white;
+            border: 5px solid var(--primary);
+            border-radius: 50%;
+            position: relative;
+            z-index: 2;
+            transition: all 0.3s;
+            box-shadow: 0 0 0 6px var(--bg-body); 
+        }
+        
+        .timeline-node:hover .node-dot { 
+            transform: scale(1.3); 
+            border-color: var(--accent);
+            background: var(--accent);
+        }
+
+        .job-card {
+            position: absolute;
+            width: var(--card-width); 
+            background: white;
+            padding: 22px;
+            border-radius: 10px;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            border-top: 5px solid;
+            font-size: 0.9rem;
+            text-align: left;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 10;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+        }
+
+        .job-card:hover {
+            transform: translateX(-50%) translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            z-index: 20;
+        }
+
+        .timeline-node:nth-child(odd) .job-card { bottom: 50px; border-top-color: var(--accent); }
+        .timeline-node:nth-child(odd) .connector { bottom: 10px; height: 40px; }
+
+        .timeline-node:nth-child(even) .job-card { top: 50px; border-top-color: var(--primary); }
+        .timeline-node:nth-child(even) .connector { top: 10px; height: 40px; }
+
+        .job-year { font-size: 0.75rem; font-weight: 700; color: #64748b; margin-bottom: 5px; display: block; text-transform: uppercase; letter-spacing: 0.5px; }
+        .job-title { font-size: 1.05rem; font-weight: 800; color: var(--primary); line-height: 1.25; margin-bottom: 3px; }
+        .job-company { font-size: 0.9rem; font-weight: 600; color: var(--accent); margin-bottom: 12px; display: block; }
+        .job-list { padding-left: 14px; margin: 0; color: var(--secondary); list-style: none; font-size: 0.9rem; }
+        .job-list li { margin-bottom: 5px; position: relative; line-height: 1.45; }
+        .job-list li::before { content: "•"; position: absolute; left: -14px; color: #cbd5e1; }
+
+        .highlight-term {
+            font-weight: 700;
+            color: var(--primary);
+            background-color: #f1f5f9; /* Subtle slate background */
+            padding: 0 4px;
+            border-radius: 4px;
+            border-bottom: 2px solid #cbd5e1;
+        }
+        
+        .view-btn {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 6px 12px;
+            font-size: 0.8rem;
+            color: white;
+            background-color: var(--secondary);
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .view-btn:hover { background-color: var(--accent); }
+
+
+        /* --- DETAILED TABS SECTION --- */
+        .details-section {
+            background: white;
+            padding: 60px 5%;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        .tabs-container {
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+
+        .tabs-title {
+            text-align: center;
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 40px;
+        }
+
+        .tabs-nav {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            background: transparent;
+            border: 2px solid #e2e8f0;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--secondary);
+            cursor: pointer;
+            transition: all 0.2s;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        .tab-btn:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .tab-btn.active {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: white;
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.4s ease;
+        }
+        .tab-content.active { display: block; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .details-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+            gap: 30px;
+        }
+
+        .detail-card {
+            background: #f8fafc;
+            border: 1px solid #f1f5f9;
+            padding: 30px;
+            border-radius: 12px;
+        }
+
+        .detail-card h3 {
+            color: var(--primary);
+            font-size: 1.4rem;
+            margin-bottom: 5px;
+        }
+
+        .detail-card .role-meta {
+            color: var(--accent);
+            font-weight: 600;
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .project-block {
+            margin-bottom: 25px;
+            padding-left: 15px;
+            border-left: 3px solid #cbd5e1;
+        }
+
+        .project-block h4 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--secondary);
+            margin-bottom: 8px;
+        }
+
+        .detail-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .detail-list li {
+            position: relative;
+            padding-left: 20px;
+            margin-bottom: 8px;
+            color: #475569;
+            line-height: 1.6;
+        }
+
+        .detail-list li::before {
+            content: "→";
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+        }
+
+        /* --- MODAL STYLES --- */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(15, 23, 42, 0.7);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            backdrop-filter: blur(4px);
+        }
+        .modal-overlay.open {
+            display: flex;
+            opacity: 1;
+        }
+        .modal-container {
+            background: white;
+            width: 90%;
+            max-width: 800px;
+            max-height: 85vh;
+            border-radius: 16px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            transform: scale(0.95);
+            transition: transform 0.3s ease;
+            animation: modalSlideUp 0.3s ease forwards;
+        }
+        @keyframes modalSlideUp {
+            from { transform: translateY(20px) scale(0.95); opacity: 0; }
+            to { transform: translateY(0) scale(1.0); opacity: 1; }
+        }
+        .modal-header {
+            padding: 20px 30px;
+            border-bottom: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #f8fafc;
+        }
+        .modal-title { font-size: 1.4rem; font-weight: 700; color: var(--primary); margin: 0; }
+        .modal-close {
+            background: transparent; border: none; font-size: 2rem;
+            color: #94a3b8; cursor: pointer; line-height: 1; padding: 0;
+        }
+        .modal-close:hover { color: var(--accent); }
+        .modal-body {
+            padding: 30px;
+            overflow-y: auto;
+            line-height: 1.6;
+        }
+        .view-details-btn {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 8px 20px;
+            background: #eff6ff;
+            color: var(--accent);
+            border: 1px solid var(--accent);
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .view-details-btn:hover {
+            background: var(--accent);
+            color: white;
+            box-shadow: 0 4px 6px -1px rgba(37, 99, 235, 0.2);
+        }
+
+        .role-summary {
+            color: #64748b;
+            font-size: 0.95rem;
+            margin-bottom: 15px;
+            font-style: italic;
+            border-left: 2px solid #cbd5e1;
+            padding-left: 15px;
+        }
+        
+        /* Summary as a compact list */
+        ul.role-summary {
+            list-style: none; /* No default bullets */
+            padding-left: 15px;
+            margin-bottom: 20px;
+            border-left: 3px solid #cbd5e1; /* Distinct border */
+        }
+        
+        ul.role-summary li {
+            position: relative;
+            padding-left: 10px;
+            margin-bottom: 6px;
+            color: #475569;
+            font-size: 0.95rem;
+            line-height: 1.4;
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- HEADER_PLACEHOLDER -->
+        <header>
+        <div class="header-content">
+            <div class="header-left">
+                <img src="Irfan.png" alt="Profile" class="avatar">
+                <div class="title-block">
+                    <h1>Irfan Pasha Syed</h1>
+                    <div class="role-pills">
+                        <span class="role-pill">Director of Quality Engineering</span>
+                    </div>
+                    <p style="margin-top: 25px; font-size: 1.15rem; color: #cbd5e1; max-width: 700px; line-height: 1.6;">
+                        Director of Quality Engineering with 18 years at Progress, recognized for embodying the core value of <strong style="color:white;">'Uphold Trust'</strong>. 
+                        Focused on defining modern quality standards for SaaS platforms and empowering teams through collaboration.
+                    </p>
+                    <div style="margin-top: 15px;">
+                        <a href="https://www.progress.com/blogs/meet-irfan-syed-qa-architect-progress" target="_blank" style="display: inline-flex; align-items: center; gap: 8px; color: #60a5fa; font-weight: 600; text-decoration: none; transition: color 0.2s;">
+                            <i class="fas fa-newspaper"></i> Read my Feature Story at Progress <i class="fas fa-arrow-right" style="font-size: 0.8em;"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="header-contact">
+                <div>irfan17sat@gmail.com <span style="font-size:0.8em; opacity:0.7;">(Personal)</span></div>
+                <div>isyed@progress.com <span style="font-size:0.8em; opacity:0.7;">(Professional)</span></div>
+            </div>
+        </div>
+    </header>
+
+    <!-- SKILLS_PLACEHOLDER -->
+        <div class="skills-section">
+        <div class="skills-row">
+            <div class="skill-col">
+                <h4><i class="fas fa-code"></i> Core Languages</h4>
+                <div class="skill-tags">
+                    <span>Java</span>
+                    <span>Python</span>
+                    <span>C#</span>
+                    <span>JavaScript</span>
+                    <span>OpenEdge ABL</span>
+                </div>
+            </div>
+            <div class="skill-col">
+                <h4><i class="fas fa-cloud"></i> Cloud & Data</h4>
+                <div class="skill-tags">
+                    <span>AWS</span>
+                    <span>Azure</span>
+                    <span>Databricks</span>
+                    <span>Data Lake</span>
+                    <span>Kafka</span>
+                </div>
+            </div>
+            <div class="skill-col">
+                <h4><i class="fas fa-clipboard-check"></i> Software Testing & Methodologies</h4>
+                <div class="skill-tags">
+                    <span>Agile (Scrum/Kanban)</span>
+                    <span>SDLC</span>
+                    <span>STLC</span>
+                    <span>Shift-Left Testing</span>
+                </div>
+            </div>
+            <div class="skill-col">
+                <h4><i class="fas fa-robot"></i> Test Automation & Frameworks</h4>
+                <div class="skill-tags">
+                    <span>Selenium</span>
+                    <span>Cypress</span>
+                    <span>Playwright</span>
+                    <span>k6</span>
+                    <span>Rest Assured</span>
+                </div>
+            </div>
+            <div class="skill-col">
+                <h4><i class="fas fa-hammer"></i> DevOps Tools</h4>
+                <div class="skill-tags">
+                    <span>Kubernetes</span>
+                    <span>Terraform</span>
+                    <span>Docker</span>
+                    <span>GitHub Actions</span>
+                    <span>Jenkins</span>
+                </div>
+            </div>
+            <div class="skill-col">
+                <h4><i class="fas fa-brain"></i> AI Skillset</h4>
+                <div class="skill-tags">
+                    <span>MCP</span>
+                    <span>RAG</span>
+                    <span>AI Agents</span>
+                </div>
+            </div>
+            <div class="skill-col">
+                <h4><i class="fas fa-certificate"></i> Certifications</h4>
+                <div class="skill-tags">
+                    <span>ISTQB</span>
+                    <span>Kubernetes CKAD</span>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- TIMELINE_PLACEHOLDER -->
+        <div class="main-container">
+        
+        <h2 class="section-title">Career Information</h2>
+
+        <div class="timeline-wrapper">
+            <div class="axis-line"></div>
+            <div class="timeline-flex">
+                <!-- 1. Satyam -->
+                <div class="timeline-node">
+                    <div class="connector"></div>
+                    <div class="node-dot"></div>
+                    <div class="job-card" onclick="openDetail('dubai', 'role-customs-eng')">
+                        <span class="job-year">2007 - 2010</span>
+                        <div class="job-title">Software Test Engineer</div>
+                        <span class="job-company">Satyam / Dubai Customs</span>
+                    </div>
+                </div>
+                <!-- 2. Barclays -->
+                <div class="timeline-node">
+                    <div class="connector"></div>
+                    <div class="node-dot"></div>
+                    <div class="job-card" onclick="openDetail('satyam', 'role-satyam-lead')">
+                        <span class="job-year">Mar - Nov 2010</span>
+                        <div class="job-title">QA Test Lead</div>
+                        <span class="job-company">Barclays Bank, Pune</span>
+                    </div>
+                </div>
+                <!-- 3. Progress Lead -->
+                <div class="timeline-node">
+                    <div class="connector"></div>
+                    <div class="node-dot"></div>
+                    <div class="job-card" onclick="openDetail('progress', 'role-qa-lead')">
+                        <span class="job-year">2010 - 2015</span>
+                        <div class="job-title">QA Lead & Scrum Master</div>
+                        <span class="job-company">Progress Software</span>
+                    </div>
+                </div>
+                <!-- 4. Progress Principal -->
+                <div class="timeline-node">
+                    <div class="connector"></div>
+                    <div class="node-dot"></div>
+                    <div class="job-card" onclick="openDetail('progress', 'role-principal-qa')">
+                        <span class="job-year">2015 - 2020</span>
+                        <div class="job-title">Principal QA Engineer</div>
+                        <span class="job-company">Progress Software</span>
+                    </div>
+                </div>
+                <!-- 5. Progress Dev -->
+                <div class="timeline-node">
+                    <div class="connector"></div>
+                    <div class="node-dot"></div>
+                    <div class="job-card" onclick="openDetail('progress', 'role-principal-dev')">
+                        <span class="job-year">Apr 2020 - 2021</span>
+                        <div class="job-title">Principal QA & Dev</div>
+                        <span class="job-company">Progress (INFRA)</span>
+                    </div>
+                </div>
+                <!-- 6. Architect -->
+                <div class="timeline-node">
+                    <div class="connector"></div>
+                    <div class="node-dot"></div>
+                    <div class="job-card" onclick="openDetail('progress', 'role-architect')">
+                        <span class="job-year">2021 - 2024</span>
+                        <div class="job-title">QA Architect & Data Eng.</div>
+                        <span class="job-company">Progress (INFRA)</span>
+                    </div>
+                </div>
+                <!-- 7. Director INFRA -->
+                <div class="timeline-node">
+                    <div class="connector"></div>
+                    <div class="node-dot"></div>
+                    <div class="job-card" style="border-top-color: #6366f1; background: #f0f9ff;" onclick="openDetail('progress', 'role-director-infra')">
+                        <span class="job-year" style="color:#6366f1;">Dec 2024 - July 2025</span>
+                        <div class="job-title">Director of Quality Eng.</div>
+                        <span class="job-company">Progress (INFRA)</span>
+                    </div>
+                </div>
+                <!-- 8. Director OpenEdge -->
+                 <div class="timeline-node">
+                    <div class="connector"></div>
+                    <div class="node-dot"></div>
+                    <div class="job-card" style="border-top-color: #2563eb; background: #fff;" onclick="openDetail('progress', 'role-director-oe')">
+                        <span class="job-year" style="color:#2563eb;">Aug 2025 - Present</span>
+                        <div class="job-title">Director of Quality Eng.</div>
+                        <span class="job-company">Progress (OpenEdge)</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+    
+    <!-- DETAILS_PLACEHOLDER -->
+        <!-- DETAILS TABS -->
+    <div class="details-section">
+        <div class="tabs-container">
+            <h2 class="tabs-title">Experience Details</h2>
+            
+            <div class="tabs-nav">
+                <button class="tab-btn active" onclick="openTab('progress')">Progress Software</button>
+                <button class="tab-btn" onclick="openTab('dubai')">Dubai Customs(UAE)</button>
+                <button class="tab-btn" onclick="openTab('satyam')">Satyam Computers(India)</button>
+            </div>
+
+            <!-- TAB: PROGRESS -->
+            <div id="progress" class="tab-content active">
+                
+                <h3 style="color: var(--primary); font-size: 1.5rem; margin-bottom: 20px; border-bottom: 2px solid #e2e8f0; padding-bottom: 10px;">
+                    OpenEdge Business Unit
+                </h3>
+
+                <div class="details-grid" style="margin-bottom: 50px;">
+                    <div id="role-director-oe" class="detail-card" style="border-left: 5px solid var(--accent);">
+                        <h3>Director of Quality Engineering</h3>
+                        <span class="role-meta">Aug 2025 - Present | Progress Software (OpenEdge)</span>
+                        <ul class="role-summary">
+                            <li>Architected and built the OpenEdge MCP Server exposing backend services as MCP tools.</li>
+                            <li>Integrated OpenEdge with Progress Agentic RAG and performing Threat Modeling.</li>
+                            <li>Led product enablement and presented AI use-cases to customers and Sales.</li>
+                        </ul>
+                        <button class="view-details-btn" onclick="showExperienceDetails('details-director-oe', 'Director of Quality Engineering (OpenEdge)')">View Details</button>
+                        <div id="details-director-oe" style="display:none">
+                            <div class="project-block">
+                                <h4>OpenEdge MCP Server & AI Architecture</h4>
+                                <ul class="detail-list">
+                                    <li>Built the <span class="highlight-term">OpenEdge MCP Server</span> from scratch to expose backend services as standard MCP tools.</li>
+                                    <li>Architected, designed, tested, and deployed the complete solution including <span class="highlight-term">Threat Modeling</span> exercises.</li>
+                                    <li>Collaborated with Progress Agentic RAG team to integrate Retrieval Agents Orchestrator with OpenEdge MCP.</li>
+                                </ul>
+                            </div>
+                            <div class="project-block">
+                                <h4>Enablement & Customer Success</h4>
+                                <ul class="detail-list">
+                                    <li>Developed example applications and solution templates to demonstrate product capabilities to customers.</li>
+                                    <li>Created comprehensive documentation and conducted workshops for customers and internal enablement.</li>
+                                    <li>Drove internal enablement with Sales, Professional Services, and Engineering teams.</li>
+                                    <li>Presented directly to customers with Sales, providing high-value use-cases for <span class="highlight-term">AI</span> integration.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <h3 style="color: var(--primary); font-size: 1.5rem; margin-bottom: 20px; border-bottom: 2px solid #e2e8f0; padding-bottom: 10px;">
+                    INFRA Business Unit
+                </h3>
+                
+                <div class="details-grid" style="margin-bottom: 50px;">
+                    <div id="role-director-infra" class="detail-card">
+                        <h3>Director of Quality Engineering</h3>
+                        <span class="role-meta">Dec 2024 - July 2025 | Progress Software (INFRA)</span>
+                        <ul class="role-summary">
+                            <li>Led QE Strategy for the entire INFRA portfolio (WhatsUpGold, LoadMaster, Flowmon).</li>
+                            <li>Architected a common analytics platform integrating with Atlassian Analytics.</li>
+                            <li>Designed microservices-based streaming architecture for LoadMaster360.</li>
+                        </ul>
+                        <button class="view-details-btn" onclick="showExperienceDetails('details-director-infra', 'Director of Quality Engineering (INFRA)')">View Details</button>
+                        <div id="details-director-infra" style="display:none">
+                            <div class="project-block">
+                                <h4>Product Strategy & Leadership</h4>
+                                <ul class="detail-list">
+                                    <li>Defined strategy, practices, and tooling for WhatsUpGold, LoadMaster, WUG360, LM360, and Flowmon.</li>
+                                    <li>Established standardized frameworks used across the entire INFRA BU organization.</li>
+                                </ul>
+                            </div>
+                            <div class="project-block">
+                                <h4>Platform Engineering & Analytics</h4>
+                                <ul class="detail-list">
+                                    <li>Built a common analytics platform to capture metrics and push to <span class="highlight-term">Atlassian Analytics</span>.</li>
+                                    <li>Developed an <span class="highlight-term">AI Metrics dashboard</span> to drive organizational insights and efficiency.</li>
+                                </ul>
+                            </div>
+                            <div class="project-block">
+                                <h4>Cloud Architecture & Modernization</h4>
+                                <ul class="detail-list">
+                                    <li>Architected and implemented <span class="highlight-term">Numaflow</span> streaming service on LoadMaster360 cloud product.</li>
+                                    <li>Designed the <span class="highlight-term">microservices</span> framework for scalable data processing.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="role-architect" class="detail-card">
+                        <h3>QA Architect</h3>
+                        <span class="role-meta">2021 - 2024 | Progress Software</span>
+                        <ul class="role-summary">
+                            <li>Architected and designed Cloud Adoption and solutions for WhatsUpGold on AWS & Azure.</li>
+                            <li>Designed Architecture & Quality Strategy for WhatsUpGold360 & LoadMaster360.</li>
+                            <li>Mentored INFRA Product Quality teams and built shared cloud features.</li>
+                        </ul>
+                        <button class="view-details-btn" onclick="showExperienceDetails('details-architect', 'QA Architect')">View Details</button>
+                        <div id="details-architect" style="display:none">
+                            <div class="project-block">
+                                <h4>Cloud Architecture & Design</h4>
+                                <ul class="detail-list">
+                                    <li>Architected cloud adoption for WhatsUpGold, building applications on <span class="highlight-term">AWS</span> and <span class="highlight-term">Azure</span> for specific use-cases.</li>
+                                    <li>Contributed to the architectural design of WhatsUpGold360 and defined use-cases for LoadMaster360.</li>
+                                    <li>Built reusable features across multiple cloud products to ensure consistency and efficiency.</li>
+                                </ul>
+                            </div>
+                            <div class="project-block">
+                                <h4>Leadership & Agile Facilitation</h4>
+                                <ul class="detail-list">
+                                    <li>Served as <strong>Scrum Master</strong> for the INFRA Architecture team building WhatsUpGold cloud products.</li>
+                                    <li>Acted as a liaison between teams, identifying critical issues and resolving them through architectural guidance and communication.</li>
+                                    <li>Mentored the wider INFRA Product Quality organization on strategy and automation frameworks.</li>
+                                </ul>
+                            </div>
+                             <div class="project-block">
+                                <h4>Innovation & Modernization</h4>
+                                <ul class="detail-list">
+                                    <li>Pioneered the exploration of <span class="highlight-term">GitHub Copilot</span> in the INFRA BU, highlighting its advantages for Quality and efficiency.</li>
+                                    <li>Created Data Engineering pipelines using <span class="highlight-term">Azure Databricks</span> & Data Lake Pattern.</li>
+                                    <li>Modernized legacy <span class="highlight-term">CI/CD</span> infrastructure, migrating to Gradle and GitHub Actions.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="role-principal-dev" class="detail-card">
+                        <h3>Principal QA & Dev</h3>
+                        <span class="role-meta">2020 - 2021 | Progress Software</span>
+                        <ul class="role-summary">
+                            <li>Joined the WhatsUpGold Flex team and developed the critical REST API Monitors feature.</li>
+                            <li>Mentored teams on Quality best practices and standardized testing approaches.</li>
+                            <li>Explored strategies for migrating WhatsUpGold architecture to the cloud.</li>
+                        </ul>
+                        <button class="view-details-btn" onclick="showExperienceDetails('details-principal-dev', 'Principal QA & Dev')">View Details</button>
+                        <div id="details-principal-dev" style="display:none">
+                            <div class="project-block">
+                                <h4>Feature Development & Innovation</h4>
+                                <ul class="detail-list">
+                                    <li>Joined as a <strong>Flex team member</strong> and led the development of the <span class="highlight-term">REST API Monitors</span> feature for WhatsUpGold.</li>
+                                    <li>Expanded role after success to work on multiple core features of the product.</li>
+                                    <li>Explored possibilities and opportunities for migrating the legacy WhatsUpGold architecture to the <span class="highlight-term">Cloud</span>.</li>
+                                </ul>
+                            </div>
+                            <div class="project-block">
+                                <h4>Mentorship & Quality</h4>
+                                <ul class="detail-list">
+                                    <li>Provided expert guidance and mentorship on Quality assurance to development teams.</li>
+                                    <li>Worked on creating a scalable orchestration framework using <span class="highlight-term">Cypress</span> on <span class="highlight-term">Docker</span> and <span class="highlight-term">Kubernetes</span>.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <h3 style="color: var(--primary); font-size: 1.5rem; margin-bottom: 20px; border-bottom: 2px solid #e2e8f0; padding-bottom: 10px;">
+                    OpenEdge
+                </h3>
+
+                <div class="details-grid">
+                     <div id="role-principal-qa" class="detail-card">
+                        <h3>Principal QA Engineer</h3>
+                        <span class="role-meta">2015 - 2020 | Progress Software</span>
+                        <ul class="role-summary">
+                            <li>Developed PASOE WebHandlers and Compatibility Handlers, driving product adoption.</li>
+                            <li>Pioneered Infrastructure as Code (IaC) initiatives using Terraform, Packer, and Ansible.</li>
+                            <li>Built high-performance Java/Gradle test automation framework (80% faster execution).</li>
+                        </ul>
+                        <button class="view-details-btn" onclick="showExperienceDetails('details-principal-qa', 'Principal QA Engineer')">View Details</button>
+                        <div id="details-principal-qa" style="display:none">
+                            <div class="project-block">
+                                <h4>PASOE Core & Security</h4>
+                                <ul class="detail-list">
+                                    <li>Worked on <span class="highlight-term">PASOE WebHandlers</span> and Compatibility Handlers, driving successful production adoption.</li>
+                                    <li>Expert in PASOE security features involving <span class="highlight-term">Spring Security</span> and <span class="highlight-term">OpenEdge Authentication Gateway</span>.</li>
+                                    <li>Built <span class="highlight-term">OpenAPI</span> implementation for OEManager, the administrative tool for PASOE.</li>
+                                    <li>Developed comprehensive solutions and examples for customer enablement.</li>
+                                </ul>
+                            </div>
+                            <div class="project-block">
+                                <h4>Performance & Reliability</h4>
+                                <ul class="detail-list">
+                                    <li>Led performance, load, and stress testing, identifying critical scalability issues for Product Management.</li>
+                                    <li>Built live monitoring dashboards for performance metrics and diagnostic scripts for Tech Support.</li>
+                                    <li>Explored and implemented a <span class="highlight-term">Chaos Engineering</span> framework to test system resilience.</li>
+                                </ul>
+                            </div>
+                            <div class="project-block">
+                                <h4>DevOps & Automation</h4>
+                                <ul class="detail-list">
+                                    <li>Pioneered <span class="highlight-term">Infrastructure as Code (IaC)</span> using <span class="highlight-term">Packer</span>, <span class="highlight-term">Terraform</span>, and <span class="highlight-term">Ansible</span>.</li>
+                                    <li>Built a <span class="highlight-term">Java/Gradle</span> based test automation framework, improving execution speed by 80%.</li>
+                                    <li>Established CI/CD processes on <span class="highlight-term">TeamCity</span> for GitHub repositories.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                     
+                     <div id="role-qa-lead" class="detail-card">
+                        <h3>QA Lead - AppServer Team</h3>
+                        <span class="role-meta">2010 - 2015 | Progress Software</span>
+                        <ul class="role-summary">
+                            <li>Led the original AppServer QA team responsible for AIA, SOAP, WebSpeed, and REST adapters.</li>
+                            <li>Founding member of <span class="highlight-term">PASOE</span>, contributing to product architecture and design.</li>
+                            <li>Built custom performance tools including a <span class="highlight-term">JMeter</span> plugin for OpenEdge.</li>
+                        </ul>
+                        <button class="view-details-btn" onclick="showExperienceDetails('details-qa-lead', 'QA Lead - AppServer Team')">View Details</button>
+                        <div id="details-qa-lead" style="display:none">
+                             <div class="project-block">
+                                 <h4>Classic AppServer & Integrations</h4>
+                                <ul class="detail-list">
+                                    <li>Led QA for all AppServer adapters: <span class="highlight-term">AIA</span>, <span class="highlight-term">SOAP</span>, and <span class="highlight-term">WebSpeed</span>.</li>
+                                    <li>Owned quality for the <span class="highlight-term">REST Adapter</span> and its integration with Classic AppServer.</li>
+                                    <li>Managed integrations with <span class="highlight-term">Sonic ESB</span>, <span class="highlight-term">MQ</span>, and Actional monitoring.</li>
+                                </ul>
+                            </div>
+                             <div class="project-block">
+                                 <h4>PASOE Inception & Architecture</h4>
+                                <ul class="detail-list">
+                                    <li>Involved from the beginning in the <span class="highlight-term">Progress Application Server for OpenEdge (PASOE)</span>.</li>
+                                    <li>Contributed effectively to the product's architecture and design phases.</li>
+                                    <li>Established comprehensive frameworks for automation and performance testing.</li>
+                                </ul>
+                            </div>
+                            <div class="project-block">
+                                 <h4>Innovation & Mentorship</h4>
+                                <ul class="detail-list">
+                                    <li>Built a plugin for <span class="highlight-term">JMeter</span> specifically for OpenEdge AppServer performance testing.</li>
+                                    <li>Executed special projects like <span class="highlight-term">DataDirect</span> drivers for LinkedIn and Corticon performance testing.</li>
+                                    <li>Regularly mentored interns and led technical initiatives outside the core product.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB: DUBAI CUSTOMS (Separate) -->
+            <div id="dubai" class="tab-content">
+                <div class="details-grid">
+                    <div id="role-customs-eng" class="detail-card">
+                        <h3>Software Test Engineer</h3>
+                        <span class="role-meta">2007 - 2010 | Dubai Customs</span>
+                        <ul class="role-summary">
+                            <li>Executed functional testing for Siebel CRM-based customs applications.</li>
+                            <li>Validated complex workflows for Import/Export, claims, and clearances.</li>
+                            <li>Helped establish the SOA Testing Service Offering foundatonal standards.</li>
+                        </ul>
+                        <button class="view-details-btn" onclick="showExperienceDetails('details-customs', 'Software Test Engineer - Dubai Customs')">View Details</button>
+                        <div id="details-customs" style="display:none">
+                            <div class="project-block">
+                                <h4>Project 1: Shipping & Logistics Platform</h4>
+                                <ul class="detail-list">
+                                    <li>Owned testing for a Shipping and Logistics product supporting customs operations.</li>
+                                    <li>Validated complex workflows for Import/Export declarations, claims, and clearances.</li>
+                                </ul>
+                            </div>
+                            <div class="project-block">
+                                <h4>Project 2: Siebel CRM Application</h4>
+                                <ul class="detail-list">
+                                    <li>Led QA for a Siebel CRM-based customs application.</li>
+                                    <li>Created test cases, executed regression cycles, and tracked defects to closure.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+             <!-- TAB: SATYAM (includes Barclays) -->
+            <div id="satyam" class="tab-content">
+                <div class="details-grid">
+                    <div id="role-satyam-lead" class="detail-card">
+                        <h3>QA Test Lead (Satyam Projects)</h3>
+                        <span class="role-meta">2010 | Satyam (Clients: Barclays, ArcelorMittal Steel)</span>
+                        <ul class="role-summary">
+                            <li>Designed and tested complex Orchestration flows for Mortgage modules.</li>
+                            <li>Built automation coverage for SOA and UI testing within Barclays modules.</li>
+                            <li>Owned end-to-end quality for the ArcelorMittal Steel client application.</li>
+                            <li>Led Customer Integration testing phases ensuring seamless banking experiences.</li>
+                        </ul>
+                        <button class="view-details-btn" onclick="showExperienceDetails('details-satyam', 'QA Test Lead - Barclays')">View Details</button>
+                        <div id="details-satyam" style="display:none">
+                            <div class="project-block">
+                                <h4>Mortgage Orchestration</h4>
+                                <ul class="detail-list">
+                                    <li>Designed and tested complex Orchestration flows for Mortgage modules.</li>
+                                    <li>Built automation suites for SOA services and UI workflows.</li>
+                                    <li>Led Customer Integration testing phases to ensure seamless banking experiences.</li>
+                                </ul>
+                            </div>
+                            <div class="project-block">
+                                <h4>ArcelorMittal Steel - Application QA</h4>
+                                <ul class="detail-list">
+                                    <li>Owned quality for the ArcelorMittal Steel client application.</li>
+                                    <li>Coordinated test planning, execution, and defect triage with stakeholders.</li>
+                                </ul>
+                            </div>
+                            <div class="project-block">
+                                <h4>Continuous Integration Testing</h4>
+                                <ul class="detail-list">
+                                    <li>Built the Continuous Integration Testing competency with strategies and case studies for integration testing.</li>
+                                    <li>Researched and validated early Cloud Computing and SaaS testing approaches.</li>
+                                    <li>Collaborated with cross-functional teams to align integration testing with business workflows.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- PRESENTATIONS_PLACEHOLDER -->
+    <section class="presentations-section" style="background: #ffffff; padding: 60px 5%; border-top: 1px solid #e2e8f0;">
+    <div style="max-width: 1600px; margin: 0 auto;">
+        <h2 class="section-title" style="margin-bottom: 50px;">Technical Presentations & Workshops</h2>
+        
+        <div class="details-grid">
+            <!-- Card 1 -->
+            <div class="detail-card">
+                <h3>Architecture & Scaling</h3>
+                <ul class="detail-list" style="margin-top: 20px;">
+                    <li>
+                        <a href="https://doczz.net/doc/6558539/scaling-progress-openedge-appservers-syed-irfan-pasha-pri..." target="_blank" style="text-decoration:none; color:inherit; display:block;">
+                            <strong style="color:var(--primary);">Scaling Progress OpenEdge AppServer</strong> <i class="fas fa-external-link-alt" style="font-size:0.8em; color:var(--accent); margin-left:5px;"></i><br>
+                            <span style="font-size:0.95rem; color:#64748b;">Delivered strategies for high-scale enterprise architectures and load management.</span>
+                        </a>
+                    </li>
+                    <li style="margin-top:15px;">
+                        <strong style="color:var(--primary);">Performance Testing & JMeter Plugin</strong><br>
+                        <span style="font-size:0.95rem; color:#64748b;">Deep dive into performance methodology and the custom JMeter plugin built for OpenEdge.</span>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="detail-card">
+                <h3>PASOE & Security</h3>
+                <ul class="detail-list" style="margin-top: 20px;">
+                    <li>
+                        <strong style="color:var(--primary);">Workshop on PASOE</strong><br>
+                        <span style="font-size:0.95rem; color:#64748b;">Comprehensive workshop covering migration, configuration, and optimization.</span>
+                    </li>
+                    <li style="margin-top:15px;">
+                        <strong style="color:var(--primary);">PASOE WebHandlers & Security</strong><br>
+                        <span style="font-size:0.95rem; color:#64748b;">Technical session on implementing modern WebHandlers and securing enterprise servers.</span>
+                    </li>
+                    <li style="margin-top:15px;">
+                        <strong style="color:var(--primary);">PASOE & OEAG Security</strong><br>
+                        <span style="font-size:0.95rem; color:#64748b;">Configured Active Directory-based security for web applications and hardened OEAG authentication.</span>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="detail-card">
+                <h3>AI & Emerging Tech</h3>
+                <ul class="detail-list" style="margin-top: 20px;">
+                    <li>
+                        <a href="https://www.progress.com/campaigns/openedge/webinars/whatismcp-webinar/thank-you" target="_blank" style="text-decoration:none; color:inherit; display:block;">
+                            <strong style="color:var(--primary);">Model Context Protocol (MCP) Server</strong> <i class="fas fa-external-link-alt" style="font-size:0.8em; color:var(--accent); margin-left:5px;"></i><br>
+                            <span style="font-size:0.95rem; color:#64748b;">Presented on integrating AI agents with OpenEdge using the MCP standard.</span>
+                        </a>
+                    </li>
+                    <li style="margin-top:15px;">
+                        <a href="https://www.progress.com/campaigns/openedge/webinars/whatisrag-webinar/thank-you" target="_blank" style="text-decoration:none; color:inherit; display:block;">
+                            <strong style="color:var(--primary);">Retrieval-Augmented Generation (RAG)</strong> <i class="fas fa-external-link-alt" style="font-size:0.8em; color:var(--accent); margin-left:5px;"></i><br>
+                            <span style="font-size:0.95rem; color:#64748b;">Explored RAG architectures for enriching AI responses with enterprise data.</span>
+                        </a>
+                    </li>
+                    <li style="margin-top:15px;">
+                        <a href="https://www.youtube.com/watch?v=hXIetQEW2Z8&list=LL&index=9" target="_blank" style="text-decoration:none; color:inherit; display:block;">
+                            <strong style="color:var(--primary);">Demystifying MCP</strong> <i class="fas fa-external-link-alt" style="font-size:0.8em; color:var(--accent); margin-left:5px;"></i><br>
+                            <span style="font-size:0.95rem; color:#64748b;">Technical deep dive video on the Model Context Protocol.</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+    <!-- MODAL STRUCTURE -->
+    <div id="infoModal" class="modal-overlay" onclick="closeModal(event)">
+        <div class="modal-container" onclick="event.stopPropagation()">
+            <div class="modal-header">
+                <h3 class="modal-title" id="modalTitle">Role Details</h3>
+                <button class="modal-close" onclick="closeModal()">×</button>
+            </div>
+            <div class="modal-body" id="modalBody">
+                <!-- Content Injected Here -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function openTab(tabName) {
+            // Hide all tabs
+            var i;
+            var x = document.getElementsByClassName("tab-content");
+            for (i = 0; i < x.length; i++) {
+                x[i].style.display = "none";
+                x[i].classList.remove("active");
+            }
+            // Remove active class from buttons
+            var tablinks = document.getElementsByClassName("tab-btn");
+            for (i = 0; i < tablinks.length; i++) {
+                tablinks[i].classList.remove("active");
+            }
+            // Show current tab
+            document.getElementById(tabName).style.display = "block";
+            // Add active class to button (need to find the button that was clicked)
+            event.currentTarget.classList.add("active");
+            
+            // Optional: Smooth scroll to tab content
+            document.getElementById(tabName).scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        function openDetail(tabName, elementId) {
+            // 1. Open the tab
+            openTab(tabName);
+            
+            // 2. Wait a tick for display:block to apply, then scroll to element
+            setTimeout(function() {
+                var el = document.getElementById(elementId);
+                if(el) {
+                    el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    // Optional: Highlight effect
+                    el.style.transition = "box-shadow 0.5s";
+                    el.style.boxShadow = "0 0 0 4px rgba(37,99,235,0.3)";
+                    setTimeout(() => { el.style.boxShadow = "none"; }, 1500);
+                }
+            }, 100);
+        }
+
+
+        // --- MODAL JS ---
+        function showExperienceDetails(contentId, title) {
+            var content = document.getElementById(contentId).innerHTML;
+            document.getElementById('modalBody').innerHTML = content;
+            if(title) document.getElementById('modalTitle').innerText = title;
+            
+            var modal = document.getElementById('infoModal');
+            modal.classList.add('open'); 
+            document.body.style.overflow = 'hidden'; 
+        }
+
+        function closeModal(event) {
+            document.getElementById('infoModal').classList.remove('open');
+            document.body.style.overflow = 'auto'; 
+        }
+
+        document.addEventListener('keydown', function(event) {
+            if (event.key === "Escape") closeModal();
+        });
+    </script>
+
+</body>
+</html>
